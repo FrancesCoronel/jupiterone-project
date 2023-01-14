@@ -42,7 +42,7 @@ Next.js is a framework for building web applications that allows developers to u
 
 ### Bonus
 
-- [ ] Deploy the UI and server to the public web (x2 bonus points if you use terraform to do this)
+- [x] Deploy the UI and server to the public web (x2 bonus points if you use terraform to do this)
 - [x] Use Material UI for the user interface components
 - [ ] Use Apollo GraphQL for serving/querying the backend for the data
 
