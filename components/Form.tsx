@@ -4,7 +4,7 @@ import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import * as React from "react";
 
-export default function Form() {
+const Form = () => {
   const [email, setEmail] = React.useState("");
   const [error, setError] = React.useState("");
   const [breaches, setBreaches] = React.useState([]);
@@ -56,4 +56,6 @@ export default function Form() {
       <Container>{breaches}</Container>
     </Box>
   );
-}
+};
+
+export default Form;
