@@ -156,7 +156,9 @@ const Form = () => {
       </Box>
       {showLoading && (
         <Box sx={{ mt: 4 }}>
-          <Typography>Checking your email for pwns...</Typography>
+          <Typography sx={{ mb: 2 }}>
+            Checking your email for pwns...
+          </Typography>
           <CircularProgress color="secondary" />
         </Box>
       )}

@@ -44,10 +44,12 @@ const columns: GridColDef[] = [
         alt=""
       />
     ),
+    width: 100,
   },
   {
     field: "title",
     headerName: "Company",
+    width: 150,
   },
   {
     field: "website",
@@ -61,6 +63,7 @@ const columns: GridColDef[] = [
         {params.value}
       </Link>
     ),
+    width: 200,
   },
   {
     field: "date",
@@ -72,17 +75,20 @@ const columns: GridColDef[] = [
         month: "long",
         day: "numeric",
       }),
+    width: 250,
   },
   {
     field: "pwnCount",
     headerName: "# of Accounts Impacted",
     renderCell: (params) => params.value.toLocaleString("en-US"),
+    width: 200,
   },
   {
     field: "isVerified",
     headerName: "Verified Breach",
     renderCell: (params) =>
       params.value ? <CheckCircleIcon /> : <RadioButtonUncheckedIcon />,
+    width: 150,
   },
 ];
 
