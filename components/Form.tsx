@@ -2,7 +2,7 @@ import { Breach } from "@/pages/api/breaches";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import SentimentVeryDissatisfiedIcon from "@mui/icons-material/SentimentVeryDissatisfied";
 import SentimentVerySatisfiedIcon from "@mui/icons-material/SentimentVerySatisfied";
-import { Typography } from "@mui/material";
+import { CircularProgress, Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
@@ -49,31 +49,42 @@ const Form = () => {
   const [error, setError] = React.useState("");
   const [breaches, setBreaches] = React.useState([]);
   const [showMessage, setShowMessage] = React.useState(false);
+  const [showLoading, setShowLoading] = React.useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    // reset message
+    setShowMessage(false);
 
-    // check email is valid with regex before proceeding
-    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+    // show loading message
+    setShowLoading(true);
 
+    // check if any email is entered
     if (email === "") {
       setError("Please enter an email.");
       return;
     }
+
+    // check email is valid with regex before proceeding
+    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
 
     if (!emailRegex.test(email)) {
       setError("Please enter a valid email.");
       return;
     }
 
+    // make a request to the API
     try {
       const res = await fetch(`/api/breaches?email=${email}`);
       const breaches = await res.json();
       setBreaches(breaches);
       setShowMessage(true);
     } catch (err) {
+      // show error message if API fails
       setError("Something went wrong with the API. Please try again.");
     }
+
+    setShowLoading(false);
   };
 
   return (
@@ -81,6 +92,7 @@ const Form = () => {
       <Box
         component="form"
         onSubmit={handleSubmit}
+        noValidate
         sx={{
           maxWidth: "500px",
           margin: "0 auto",
@@ -93,11 +105,10 @@ const Form = () => {
           fullWidth
           helperText={error}
           id="email"
-          label="Enter your email"
+          label="Email Address"
           name="email"
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
-          required
           type="email"
           value={email}
         />
@@ -111,6 +122,12 @@ const Form = () => {
           Check email
         </Button>
       </Box>
+      {showLoading && (
+        <Box sx={{ mt: 4 }}>
+          <Typography>Checking your email for pwns...</Typography>
+          <CircularProgress color="secondary" />
+        </Box>
+      )}
       {showMessage && (
         <Box sx={{ mt: 4 }}>
           <BreachMessage breaches={breaches} />
