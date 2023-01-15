@@ -1,19 +1,19 @@
 import Form from "@/components/Form";
+import { Container } from "@mui/material";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Link from "@mui/material/Link";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Image from "next/image";
-import Table from "./Table";
 
 const Content = () => {
   return (
     <Grid
       item
-      xs={12}
-      sm={8}
-      md={5}
+      sm={12}
+      md={8}
+      lg={6}
       component={Paper}
       elevation={6}
       square
@@ -22,13 +22,13 @@ const Content = () => {
       justifyContent="center"
       alignItems="center"
     >
-      <Box
+      <Container
         sx={{
           my: 8,
-          mx: 4,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
+          mx: 8,
+          maxWidth: "95%",
+          width: "90%",
+          textAlign: "center",
         }}
       >
         <Link
@@ -44,21 +44,31 @@ const Content = () => {
             priority
           />
         </Link>
-        <Typography component="h1" variant="h4" sx={{ mt: 1, mb: 5 }}>
+        <Typography
+          component="h1"
+          variant="h3"
+          sx={{ mt: 2, mb: 1, fontWeight: "bold" }}
+        >
           Have You Been Pwned?
         </Typography>
+        <Typography sx={{ mt: 1, mb: 5 }}>
+          Check if your email address has been compromised in a data breach.
+        </Typography>
         <Form />
-        <Table />
         <Box sx={{ mt: 5 }}>
           <Typography variant="body2" color="text.secondary" align="center">
-            {"Copyright © "}
-            <Link color="inherit" href="https://francescoronel.com">
+            {"Created by "}
+            <Link
+              href="https://francescoronel.com"
+              target="_blank"
+              color="secondary"
+            >
               Frances Coronel
             </Link>{" "}
-            {new Date().getFullYear()}
+            with 💛
           </Typography>
         </Box>
-      </Box>
+      </Container>
     </Grid>
   );
 };

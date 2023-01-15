@@ -1,61 +1,81 @@
+import { Breach } from "@/pages/api/breaches";
+import { Link } from "@mui/material";
+import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
-import { DataGrid, GridColDef, GridValueGetterParams } from "@mui/x-data-grid";
+import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
+import React from "react";
 
 const columns: GridColDef[] = [
-  { field: "id", headerName: "ID", width: 90 },
   {
-    field: "firstName",
-    headerName: "First name",
+    field: "id",
+    headerName: "ID",
+  },
+  {
+    field: "logo",
+    headerName: "Company Logo",
     width: 150,
-    editable: true,
+    renderCell: (params) => <Avatar src={params.value} />,
   },
   {
-    field: "lastName",
-    headerName: "Last name",
+    field: "name",
+    headerName: "Company Name",
     width: 150,
-    editable: true,
   },
   {
-    field: "age",
-    headerName: "Age",
-    type: "number",
-    width: 110,
-    editable: true,
+    field: "website",
+    headerName: "Company Website",
+    width: 200,
+    renderCell: (params) => (
+      <Link href={params.value} target="_blank">
+        {params.value}
+      </Link>
+    ),
   },
   {
-    field: "fullName",
-    headerName: "Full name",
-    description: "This column has a value getter and is not sortable.",
-    sortable: false,
-    width: 160,
-    valueGetter: (params: GridValueGetterParams) =>
-      `${params.row.firstName || ""} ${params.row.lastName || ""}`,
+    field: "date",
+    headerName: "Breach Date",
+    width: 150,
   },
 ];
 
 const rows = [
-  { id: 1, lastName: "Snow", firstName: "Jon", age: 35 },
-  { id: 2, lastName: "Lannister", firstName: "Cersei", age: 42 },
-  { id: 3, lastName: "Lannister", firstName: "Jaime", age: 45 },
-  { id: 4, lastName: "Stark", firstName: "Arya", age: 16 },
-  { id: 5, lastName: "Targaryen", firstName: "Daenerys", age: null },
-  { id: 6, lastName: "Melisandre", firstName: null, age: 150 },
-  { id: 7, lastName: "Clifford", firstName: "Ferrara", age: 44 },
-  { id: 8, lastName: "Frances", firstName: "Rossini", age: 36 },
-  { id: 9, lastName: "Roxie", firstName: "Harvey", age: 65 },
+  {
+    id: "1",
+    logo: "https://haveibeenpwned.com/Content/Images/PwnedLogos/Adobe.png",
+    name: "Adobe",
+    website: "https://www.adobe.com",
+    date: "2021-03-04",
+  },
+  {
+    id: "2",
+    logo: "https://haveibeenpwned.com/Content/Images/PwnedLogos/BattlefieldHeroes.png",
+    name: "BattlefieldHeroes",
+    website: "https://battlefieldheroes.com",
+    date: "2022-03-04",
+  },
 ];
 
-const Table = () => {
+interface Props {
+  data: Breach[];
+}
+
+const Table = (props: Props) => {
+  console.log(props.data);
   return (
-    <Box sx={{ height: 400, width: "100%" }}>
+    <Box sx={{ height: 400, width: "100%", mt: 2 }}>
       <DataGrid
         rows={rows}
         columns={columns}
         pageSize={5}
         rowsPerPageOptions={[5]}
-        checkboxSelection
         disableSelectionOnClick
-        experimentalFeatures={{ newEditingApi: true }}
+        components={{ Toolbar: GridToolbar }}
+        componentsProps={{
+          toolbar: {
+            showQuickFilter: true,
+            quickFilterProps: { debounceMs: 500 },
+          },
+        }}
       />
     </Box>
   );
