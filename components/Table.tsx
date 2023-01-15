@@ -53,7 +53,11 @@ const columns: GridColDef[] = [
     field: "website",
     headerName: "Website",
     renderCell: (params) => (
-      <Link href={`https:${params.value}`} target="_blank">
+      <Link
+        href={`https:${params.value}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {params.value}
       </Link>
     ),

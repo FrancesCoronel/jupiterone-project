@@ -53,7 +53,11 @@ const Content = () => {
         <Typography sx={{ mt: 1, mb: 5 }}>
           Check if your email address has been compromised in a data breach
           using the{" "}
-          <Link href="https://haveibeenpwned.com/" target="_blank">
+          <Link
+            href="https://haveibeenpwned.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Have I Been Pwned API
           </Link>
           .
@@ -62,7 +66,11 @@ const Content = () => {
         <Box sx={{ mt: 5 }}>
           <Typography variant="body2" color="text.secondary" align="center">
             {"Created by "}
-            <Link href="https://francescoronel.com" target="_blank">
+            <Link
+              href="https://francescoronel.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Frances Coronel
             </Link>{" "}
             with 💛
