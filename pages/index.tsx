@@ -24,13 +24,11 @@ export default function Home() {
         <meta property="og:type" content="website" />
         <title>JupiterOne Coding exercise</title>
       </Head>
-      <main>
-        <Grid container component="main" sx={{ height: "100vh" }}>
-          <CssBaseline />
-          <Content />
-          <BackgroundImage />
-        </Grid>
-      </main>
+      <Grid container component="main" sx={{ height: "100vh" }}>
+        <CssBaseline />
+        <Content />
+        <BackgroundImage />
+      </Grid>
     </>
   );
 }
