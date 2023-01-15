@@ -62,11 +62,7 @@ const Content = () => {
         <Box sx={{ mt: 5 }}>
           <Typography variant="body2" color="text.secondary" align="center">
             {"Created by "}
-            <Link
-              href="https://francescoronel.com"
-              target="_blank"
-              color="secondary"
-            >
+            <Link href="https://francescoronel.com" target="_blank">
               Frances Coronel
             </Link>{" "}
             with 💛
