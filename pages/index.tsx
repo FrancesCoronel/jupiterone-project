@@ -8,13 +8,21 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>JupiterOne Coding exercise</title>
+        <link rel="icon" href="/favicon.png" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
         <meta
           name="description"
           content="Coding exercise completed by Frances Coronel"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.png" />
+        <meta
+          property="og:description"
+          content="Coding exercise completed by Frances Coronel"
+        />
+        <meta property="og:image" content="/preview-image.png" />
+        <meta property="og:title" content="JupiterOne Coding exercise" />
+        <meta property="og:type" content="website" />
+        <title>JupiterOne Coding exercise</title>
       </Head>
       <main>
         <Grid container component="main" sx={{ height: "100vh" }}>

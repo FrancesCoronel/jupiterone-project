@@ -6,7 +6,6 @@ const BackgroundImage = () => {
       item
       sm={false}
       md={4}
-      lg={6}
       sx={{
         backgroundImage: "url(https://source.unsplash.com/random/?space)",
         backgroundRepeat: "no-repeat",

@@ -1,9 +1,10 @@
 import { Breach } from "@/pages/api/breaches";
-import { Link } from "@mui/material";
+import { Link, Typography } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
 import React from "react";
+import SentimentVeryDissatisfiedIcon from "@mui/icons-material/SentimentVeryDissatisfied";
 
 const columns: GridColDef[] = [
   {
@@ -12,18 +13,18 @@ const columns: GridColDef[] = [
   },
   {
     field: "logo",
-    headerName: "Company Logo",
+    headerName: "Logo",
     width: 150,
     renderCell: (params) => <Avatar src={params.value} />,
   },
   {
     field: "name",
-    headerName: "Company Name",
+    headerName: "Name",
     width: 150,
   },
   {
     field: "website",
-    headerName: "Company Website",
+    headerName: "Website",
     width: 200,
     renderCell: (params) => (
       <Link href={params.value} target="_blank">
@@ -33,25 +34,8 @@ const columns: GridColDef[] = [
   },
   {
     field: "date",
-    headerName: "Breach Date",
+    headerName: "Date",
     width: 150,
-  },
-];
-
-const rows = [
-  {
-    id: "1",
-    logo: "https://haveibeenpwned.com/Content/Images/PwnedLogos/Adobe.png",
-    name: "Adobe",
-    website: "https://www.adobe.com",
-    date: "2021-03-04",
-  },
-  {
-    id: "2",
-    logo: "https://haveibeenpwned.com/Content/Images/PwnedLogos/BattlefieldHeroes.png",
-    name: "BattlefieldHeroes",
-    website: "https://battlefieldheroes.com",
-    date: "2022-03-04",
   },
 ];
 
@@ -60,24 +44,43 @@ interface Props {
 }
 
 const Table = (props: Props) => {
-  console.log(props.data);
+  const rows = props.data.map((breach, id) => ({
+    id: id + 1,
+    logo: breach.LogoPath,
+    name: breach.Name,
+    website: breach.Domain,
+    date: breach.BreachDate,
+  }));
+
   return (
-    <Box sx={{ height: 400, width: "100%", mt: 2 }}>
-      <DataGrid
-        rows={rows}
-        columns={columns}
-        pageSize={5}
-        rowsPerPageOptions={[5]}
-        disableSelectionOnClick
-        components={{ Toolbar: GridToolbar }}
-        componentsProps={{
-          toolbar: {
-            showQuickFilter: true,
-            quickFilterProps: { debounceMs: 500 },
-          },
-        }}
-      />
-    </Box>
+    <>
+      <Box>
+        <SentimentVeryDissatisfiedIcon />
+        <Typography>
+          You have been pwned{" "}
+          <strong>
+            {rows.length} {rows.length === 1 ? "time" : "times"}
+          </strong>
+          .
+        </Typography>
+      </Box>
+      <Box sx={{ height: 400, mt: 2 }}>
+        <DataGrid
+          rows={rows}
+          columns={columns}
+          pageSize={10}
+          disableSelectionOnClick
+          density="comfortable"
+          components={{ Toolbar: GridToolbar }}
+          componentsProps={{
+            toolbar: {
+              showQuickFilter: true,
+              quickFilterProps: { debounceMs: 500 },
+            },
+          }}
+        />
+      </Box>
+    </>
   );
 };
 

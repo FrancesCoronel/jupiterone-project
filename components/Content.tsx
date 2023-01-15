@@ -13,9 +13,8 @@ const Content = () => {
       item
       sm={12}
       md={8}
-      lg={6}
       component={Paper}
-      elevation={6}
+      elevation={12}
       square
       container
       direction="column"
@@ -24,11 +23,10 @@ const Content = () => {
     >
       <Container
         sx={{
-          my: 8,
-          mx: 8,
           maxWidth: "95%",
           width: "90%",
           textAlign: "center",
+          margin: "0 auto",
         }}
       >
         <Link

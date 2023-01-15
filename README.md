@@ -28,7 +28,7 @@ Next.js is a framework for building web applications that allows developers to u
 - [x] Upon submitting the form, the email should be sent to the local server
 - [x] The client should make a request to the local server's /breaches endpoint and send it the email via a query param.
 - [x] When the server responds with the breaches, it should display the results in a sortable and searchable table.
-  - We want to see you implement your own solution for the sortable/searchable table, please don't reach for a 3rd part library to implement this
+  - We want to see you implement your own solution for the sortable/searchable table, please don't reach for a 3rd party library to implement this
 
 ### Backend
 
@@ -44,7 +44,7 @@ Next.js is a framework for building web applications that allows developers to u
 
 - [x] Deploy the UI and server to the public web (x2 bonus points if you use terraform to do this)
 - [x] Use Material UI for the user interface components
-- [ ] Use Apollo GraphQL for serving/querying the backend for the data
+- [x] Use Apollo GraphQL for serving/querying the backend for the data
 
 Be creative and have fun with this challenge!
 
@@ -73,19 +73,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Making Updates
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `pages/index.tsx`.
+
+The page auto-updates as you edit the file.
 
 ## API Routes
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+The `pages/api` directory is mapped to `/api/*`.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-## Fonts
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Notes
-
-- I got the JupiterOne logo from the [Press Kit](https://www.jupiterone.com/press-kit)
-- I got the favicon directly from JupiterOne's website
+Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.

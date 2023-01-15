@@ -1,5 +1,4 @@
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import { FormHelperText } from "@mui/material";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
@@ -34,7 +33,7 @@ const Form = () => {
       setBreaches(breaches);
       setShowBreaches(true);
     } catch (error) {
-      console.error(error);
+      setError("Something went wrong with the API. Please try again.");
     }
   };
 
@@ -42,7 +41,6 @@ const Form = () => {
     <>
       <Box
         component="form"
-        noValidate
         onSubmit={handleSubmit}
         sx={{
           maxWidth: "500px",
