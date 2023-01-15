@@ -27,6 +27,7 @@ const Content = () => {
           width: "90%",
           textAlign: "center",
           margin: "0 auto",
+          padding: "24px",
         }}
       >
         <Link
@@ -50,7 +51,12 @@ const Content = () => {
           Have You Been Pwned?
         </Typography>
         <Typography sx={{ mt: 1, mb: 5 }}>
-          Check if your email address has been compromised in a data breach.
+          Check if your email address has been compromised in a data breach
+          using the{" "}
+          <Link href="https://haveibeenpwned.com/" target="_blank">
+            Have I Been Pwned API
+          </Link>
+          .
         </Typography>
         <Form />
         <Box sx={{ mt: 5 }}>

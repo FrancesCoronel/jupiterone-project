@@ -1,4 +1,3 @@
-import { Breach } from "@/pages/api/breaches";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import SentimentVeryDissatisfiedIcon from "@mui/icons-material/SentimentVeryDissatisfied";
 import SentimentVerySatisfiedIcon from "@mui/icons-material/SentimentVerySatisfied";
@@ -7,7 +6,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import * as React from "react";
-import Table from "./Table";
+import Table, { Breach } from "./Table";
 
 const BreachMessage = (props: { breaches: Breach[] }) => {
   const breaches = props.breaches;
@@ -45,19 +44,20 @@ const BreachMessage = (props: { breaches: Breach[] }) => {
 };
 
 const Form = () => {
-  const [email, setEmail] = React.useState("");
-  const [error, setError] = React.useState("");
-  const [breaches, setBreaches] = React.useState([]);
-  const [showMessage, setShowMessage] = React.useState(false);
-  const [showLoading, setShowLoading] = React.useState(false);
+  const [email, setEmail] = React.useState<string>("");
+  const [error, setError] = React.useState<string>("");
+  const [breaches, setBreaches] = React.useState<Breach[]>([]);
+  const [showMessage, setShowMessage] = React.useState<boolean>(false);
+  const [showLoading, setShowLoading] = React.useState<boolean>(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    // prevent default form submission
     event.preventDefault();
-    // reset message
-    setShowMessage(false);
 
-    // show loading message
-    setShowLoading(true);
+    // reset states
+    setShowLoading(false);
+    setShowMessage(false);
+    setError("");
 
     // check if any email is entered
     if (email === "") {
@@ -67,24 +67,54 @@ const Form = () => {
 
     // check email is valid with regex before proceeding
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
-
     if (!emailRegex.test(email)) {
       setError("Please enter a valid email.");
       return;
     }
 
-    // make a request to the API
-    try {
-      const res = await fetch(`/api/breaches?email=${email}`);
-      const breaches = await res.json();
-      setBreaches(breaches);
-      setShowMessage(true);
-    } catch (err) {
-      // show error message if API fails
-      setError("Something went wrong with the API. Please try again.");
-    }
+    // show loading message
+    setShowLoading(true);
 
+    // make a request to the API with typed response
+    const res = await fetch(`/api/breaches?email=${email}`);
+    // get breaches from result
+    const breaches = await res.json();
+
+    // hide loading message
     setShowLoading(false);
+
+    // catch any API error
+    if (breaches.status) {
+      let errorMessage = breaches.message;
+      // show error message
+      if (breaches.status === 400) {
+        errorMessage =
+          "bad request — the email does not comply with an acceptable format";
+      } else if (breaches.status === 401) {
+        errorMessage =
+          "unauthorised request — either no API key was provided or it wasn't valid";
+      } else if (breaches.status === 403) {
+        errorMessage =
+          "forbidden request — no user agent has been specified in the request";
+      } else if (breaches.status === 404) {
+        errorMessage =
+          "not found — the email could not be found and has therefore not been pwned";
+      } else if (breaches.status === 429) {
+        errorMessage =
+          "the rate limit has been exceeded since there's been too many requests in a short time";
+      } else if (breaches.status === 503) {
+        errorMessage =
+          "service unavailable — usually returned by Cloudflare if the site is down";
+      }
+      setError(
+        `There's an error with the API: ${errorMessage}. Please try again.`
+      );
+    } else {
+      // set breaches
+      setBreaches(breaches);
+      // show message
+      setShowMessage(true);
+    }
   };
 
   return (

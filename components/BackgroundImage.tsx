@@ -1,5 +1,8 @@
 import Grid from "@mui/material/Grid";
 
+/**
+ * using the Unsplash API to get a random image of space
+ */
 const BackgroundImage = () => {
   return (
     <Grid

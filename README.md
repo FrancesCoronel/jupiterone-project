@@ -4,6 +4,10 @@ Coding Exercise for JupiterOne 🪐️
 
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+→ Check it out at [jupiterone.vercel.app](https://jupiterone.vercel.app/)
+
+![Preview](preview.png)
+
 ## Prompt for Coding Exercise
 
 ### User Story
@@ -44,7 +48,7 @@ Next.js is a framework for building web applications that allows developers to u
 
 - [x] Deploy the UI and server to the public web (x2 bonus points if you use terraform to do this)
 - [x] Use Material UI for the user interface components
-- [x] Use Apollo GraphQL for serving/querying the backend for the data
+- [ ] Use Apollo GraphQL for serving/querying the backend for the data
 
 Be creative and have fun with this challenge!
 
@@ -52,21 +56,19 @@ Be creative and have fun with this challenge!
 
 ### Node Version
 
+Make sure to use the right Node version.
+
 ```bash
 ❯ node --version
 v19.4.0
 ```
 
-### Development Server
+### Local Development
 
 First, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
@@ -82,3 +84,21 @@ The page auto-updates as you edit the file.
 The `pages/api` directory is mapped to `/api/*`.
 
 Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+
+## Testing
+
+To test the different pwned scenarios, you can use the test emails below.
+
+| Test Email                                              | Description                                                                                                                            |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| account-exists@hibp-integration-tests.com               | Returns one breach and one paste.                                                                                                      |
+| multiple-breaches@hibp-integration-tests.com            | Returns three breaches.                                                                                                                |
+| not-active-and-active-breach@hibp-integration-tests.com | Returns one breach being "Adobe". An inactive breach also exists against this account in the underlying data structure.                |
+| not-active-breach@hibp-integration-tests.com            | Returns no breaches. An inactive data breach also exists against this account in the underlying data structure.                        |
+| opt-out@hibp-integration-tests.com                      | Returns no breaches and no pastes. This account is opted-out of both pastes and breaches in the underlying data structure.             |
+| opt-out-breach@hibp-integration-tests.com               | Returns no breaches and no pastes. This account is opted-out of breaches in the underlying data structure.                             |
+| paste-sensitive-breach@hibp-integration-tests.com       | Returns no breaches and one paste. A sensitive breach exists against this account in the underlying data structure.                    |
+| permanent-opt-out@hibp-integration-tests.com            | Returns no breaches and no pastes. This account is permanently opted-out of both breaches and pastes in the underlying data structure. |
+| sensitive-and-other-breaches@hibp-integration-tests.com | Returns two non-sensitive breaches and no pastes. A sensitive breach exists against this account in the underlying data structure.     |
+| sensitive-breach@hibp-integration-tests.com             | Returns no breaches and no pastes. A sensitive breach exists against this account in the underlying data structure.                    |
+| unverified-breach@hibp-integration-tests.com            | Returns one unverified breach and no pastes.                                                                                           |
