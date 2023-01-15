@@ -87,21 +87,23 @@ Files in this directory are treated as [API routes](https://nextjs.org/docs/api-
 
 ## Preview of Different Scenarios
 
+Here are some screenshots showcasing how the app looks in different scenarios.
+
 ### Initial
 
 ![initial](public/preview-image.png)
 
 ### Email pwned
 
-![email pwned](email-pwned.png)
+![email pwned](readme-images/email-pwned.png)
 
 ### Email not pwned
 
-![email not pwned](email-not-pwned.png)
+![email not pwned](readme-images/email-not-pwned.png)
 
 ### API Error
 
-![API error](api-error.png)
+![API error](readme-images/api-error.png)
 
 ## Testing
 
@@ -120,3 +122,19 @@ To test the different pwned scenarios, you can use the test emails below.
 | sensitive-and-other-breaches@hibp-integration-tests.com | Returns two non-sensitive breaches and no pastes. A sensitive breach exists against this account in the underlying data structure.     |
 | sensitive-breach@hibp-integration-tests.com             | Returns no breaches and no pastes. A sensitive breach exists against this account in the underlying data structure.                    |
 | unverified-breach@hibp-integration-tests.com            | Returns one unverified breach and no pastes.                                                                                           |
+
+### Plugins
+
+I did some tests using the following plugins:
+
+#### Lighthouse
+
+![Lighthouse](readme-images/lighthouse-report.png)
+
+#### Axe Accessibility
+
+![Axe](readme-images/axe-report.png)
+
+#### Next.js Web Vitals
+
+![Web Vitals](readme-images/web-vitals.png)

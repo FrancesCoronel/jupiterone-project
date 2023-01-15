@@ -1,6 +1,7 @@
 import "@/styles/app.css";
 import { theme } from "@/styles/theme";
 import { ThemeProvider } from "@mui/material";
+import { Analytics } from "@vercel/analytics/react";
 import type { AppProps } from "next/app";
 
 export default function App({ Component, pageProps }: AppProps) {
@@ -8,6 +9,7 @@ export default function App({ Component, pageProps }: AppProps) {
     <>
       <ThemeProvider theme={theme}>
         <Component {...pageProps} />
+        <Analytics />
       </ThemeProvider>
     </>
   );
