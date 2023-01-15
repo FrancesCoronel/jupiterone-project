@@ -97,8 +97,10 @@ const Form = () => {
         errorMessage =
           "forbidden request — no user agent has been specified in the request";
       } else if (breaches.status === 404) {
-        errorMessage =
-          "not found — the email could not be found and has therefore not been pwned";
+        // set breaches to empty array
+        setBreaches([]);
+        // show message
+        setShowMessage(true);
       } else if (breaches.status === 429) {
         errorMessage =
           "the rate limit has been exceeded since there's been too many requests in a short time";

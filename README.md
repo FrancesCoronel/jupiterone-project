@@ -6,7 +6,7 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 → Check it out at [jupiterone.vercel.app](https://jupiterone.vercel.app/)
 
-![Preview](preview.png)
+![Preview](public/preview-image.png)
 
 ## Prompt for Coding Exercise
 
@@ -84,6 +84,24 @@ The page auto-updates as you edit the file.
 The `pages/api` directory is mapped to `/api/*`.
 
 Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+
+## Preview of Different Scenarios
+
+### Initial
+
+![initial](public/preview-image.png)
+
+### Email pwned
+
+![email pwned](email-pwned.png)
+
+### Email not pwned
+
+![email not pwned](email-not-pwned.png)
+
+### API Error
+
+![API error](api-error.png)
 
 ## Testing
 
