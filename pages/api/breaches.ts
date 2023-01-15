@@ -56,12 +56,11 @@ export default async function handler(
   axios(config)
     .then((response) => {
       console.info("/api/breaches - Success");
-      console.log(JSON.stringify(response.data));
       res.status(200).json(response.data);
     })
     .catch((error) => {
       console.info("/api/breaches - Error");
-      console.log(error.message);
+      console.error(error.message);
       res.status(200).json({ message: error.message });
     });
 }

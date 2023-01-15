@@ -1,10 +1,10 @@
 import { Breach } from "@/pages/api/breaches";
+import SentimentVeryDissatisfiedIcon from "@mui/icons-material/SentimentVeryDissatisfied";
+import SentimentVerySatisfiedIcon from "@mui/icons-material/SentimentVerySatisfied";
 import { Link, Typography } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
-import React from "react";
-import SentimentVeryDissatisfiedIcon from "@mui/icons-material/SentimentVeryDissatisfied";
 
 const columns: GridColDef[] = [
   {
@@ -44,7 +44,9 @@ interface Props {
 }
 
 const Table = (props: Props) => {
-  const rows = props.data.map((breach, id) => ({
+  const data = props.data;
+
+  const rows = data.map((breach, id) => ({
     id: id + 1,
     logo: breach.LogoPath,
     name: breach.Name,
@@ -54,20 +56,17 @@ const Table = (props: Props) => {
 
   return (
     <>
-      <Box>
-        <SentimentVeryDissatisfiedIcon />
-        <Typography>
-          You have been pwned{" "}
-          <strong>
-            {rows.length} {rows.length === 1 ? "time" : "times"}
-          </strong>
-          .
-        </Typography>
-      </Box>
       <Box sx={{ height: 400, mt: 2 }}>
         <DataGrid
           rows={rows}
           columns={columns}
+          initialState={{
+            columns: {
+              columnVisibilityModel: {
+                id: false,
+              },
+            },
+          }}
           pageSize={10}
           disableSelectionOnClick
           density="comfortable"

@@ -1,3 +1,4 @@
+import "@/styles/app.css";
 import { theme } from "@/styles/theme";
 import { ThemeProvider } from "@mui/material";
 import type { AppProps } from "next/app";
