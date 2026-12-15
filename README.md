@@ -1,14 +1,14 @@
-# JupiterOne Coding Exercise
+# Have You Been Pwned Checker
 
-Coding Exercise for JupiterOne 🪐️
+A 2023 side project 🪐️
 
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-→ Check it out at [jupiterone.vercel.app](https://jupiterone.vercel.app/)
+→ Check out [the live site](https://jupiterone.vercel.app/)
 
 ![Preview](public/preview-image.png)
 
-## Prompt for Coding Exercise
+## Requirements
 
 ### User Story
 
@@ -16,7 +16,7 @@ As a user, I want to be able to see if my username & password has been compromis
 
 ### Implementation Requirements
 
-[haveibeenpwned.com](https://haveibeenpwned.com/API/v3) temporary API key: `11a561d02d894b5ba7239d6d1500e73a`
+Uses the [haveibeenpwned.com](https://haveibeenpwned.com/API/v3) API (set your own key in `.env`).
 
 ### Technology Requirements
 
@@ -40,7 +40,7 @@ Next.js is a framework for building web applications that allows developers to u
 - [x] The server should expose an endpoint for /breaches that takes a query param of an email address
 - [x] When a request is received at /breaches, it should retrieve a list of all breaches that the email has been involved in using the haveibeenpwned API and return that data to the client.
 
-#### If Interviewing For a Senior Position
+#### Deployment
 
 - [x] Deploy the code challenge to the open web so it can be viewed/interacted with from a URL
 
